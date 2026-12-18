@@ -25,9 +25,9 @@ role_v2:
 topic_v2:
   - id: d095671a-1355-40aa-8b5f-06c33c68080b
     internal-label: Security
-source-git-commit: 35ab85b64dabcaab652e3f0025b99bdcba81a080
+source-git-commit: 0cc9fc7a7e7c02d42104727aa3fb3dd4430f0888
 workflow-type: tm+mt
-source-wordcount: '1176'
+source-wordcount: '1229'
 ht-degree: 0%
 ---
 # 서비스 구성
@@ -63,7 +63,7 @@ Adobe Commerce on cloud infrastructure는 프로젝트에 대해 구성할 수 �
 - [OpenSearch](opensearch.md)
 
 >[!NOTE]
->[사용 가능한 버전 간에 순차적으로 RabbitMQ를 업그레이드합니다](https://experienceleague.adobe.com/ko/docs/commerce-on-cloud/user-guide/configure/service/rabbitmq#upgrading-the-rabbitmq-service). 예를 들어 3.9에서 4.1로 바로 업그레이드하지 마십시오.
+>[사용 가능한 버전 간에 순차적으로 RabbitMQ를 업그레이드합니다](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/configure/service/rabbitmq#upgrading-the-rabbitmq-service). 예를 들어 3.9에서 4.1로 바로 업그레이드하지 마십시오.
 >
 >새 버전으로 업그레이드한 후 RabbitMQ에서 사용자 지정 메시지 대기열을 다시 만들려면 전체 배포를 트리거합니다.
 
@@ -209,7 +209,7 @@ mysql:
 
 ## 서비스 버전
 
-클라우드 인프라에서 배포되고 테스트된 버전은 클라우드 인프라에서 Adobe Commerce에 대한 서비스 버전 및 호환성 지원을 결정합니다. 이는 Adobe Commerce 온프레미스 배포에서 지원하는 버전과 다른 경우가 있습니다. Adobe이 특정 Adobe Commerce 및 Magento Open Source 릴리스에서 테스트한 타사 소프트웨어 종속성 목록은 _설치_ 안내서의 [시스템 요구 사항](https://experienceleague.adobe.com/ko/docs/commerce-operations/installation-guide/system-requirements)을 참조하십시오.
+클라우드 인프라에서 배포되고 테스트된 버전은 클라우드 인프라에서 Adobe Commerce에 대한 서비스 버전 및 호환성 지원을 결정합니다. 이는 Adobe Commerce 온프레미스 배포에서 지원하는 버전과 다른 경우가 있습니다. Adobe이 특정 Adobe Commerce 및 Magento Open Source 릴리스에서 테스트한 타사 소프트웨어 종속성 목록은 _설치_ 안내서의 [시스템 요구 사항](https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/system-requirements)을 참조하십시오.
 
 ### 소프트웨어 EOL 확인
 
@@ -235,6 +235,10 @@ Adobe Commerce 버전 2.4.4 이상은 [OpenSearch 서비스 설정](opensearch.m
 ### 설치된 서비스 버전 업그레이드
 
 `services.yaml` 파일에서 서비스 구성을 업데이트하여 설치된 서비스 버전을 업그레이드할 수 있습니다.
+
+>[!IMPORTANT]
+>
+>클라우드 인프라의 Adobe Commerce에서는 MariaDB를 버전 10.4에서 11.4로 직접 업그레이드할 수 없습니다. 먼저 10.4에서 10.11로 업그레이드한 다음 10.11에서 11.4로 업그레이드하십시오. 첫 번째 업그레이드에는 `type: mysql:10.11`을(를) 사용하고 두 번째 업그레이드에는 `type: mysql:11.4`을(를) 사용합니다. 각 배포가 완료될 때까지 기다린 후 다음 업그레이드를 진행하기 전에 [서비스 버전을 확인](#service-relationships)하십시오.
 
 1. `.magento/services.yaml` 파일에서 서비스에 대한 [`type`](#type) 값을 변경합니다.
 
